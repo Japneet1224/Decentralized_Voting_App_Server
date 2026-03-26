@@ -4,7 +4,7 @@ const userSchema = new mongoose.Schema({
   walletAddress: {
     type: String,
     required: true,
-    unique: true, // Absolutely prevents a 2nd account with the same MetaMask wallet
+    unique: true, 
     lowercase: true,
   },
   name: {
@@ -17,14 +17,20 @@ const userSchema = new mongoose.Schema({
   },
   state: {
     type: String,
-    required: true, // e.g., 'Punjab', 'Haryana', 'Maharashtra'
+    required: true, 
   },
-  governmentIdProof: {
-    type: String, // This will store a link/string to their uploaded proof
+  // --- NEW: Government ID Tracking ---
+  aadharNumber: {
+    type: String,
+    required: true,
+    unique: true, // MongoDB will block any duplicate Aadhaar numbers automatically
+  },
+  voterIdNumber: {
+    type: String, // Optional field
   },
   isApproved: {
     type: Boolean,
-    default: false, // Every new user starts as unapproved until Admin verifies them
+    default: false, 
   },
   role: {
     type: String,

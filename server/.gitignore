@@ -1,0 +1,32 @@
+# 📦 Dependencies (Never push this, it is too heavy)
+node_modules/
+
+# 🔐 Environment Variables (CRITICAL: Keeps your MongoDB passwords safe from hackers)
+.env
+.env.*
+.env.local
+
+# 📝 Logs (Prevents messy debug files from cluttering your repository)
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 💻 OS Generated Files (Keeps Mac/Windows junk files out of your code)
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# 🛠️ Editor & IDE directories (Keeps your personal VS Code settings private)
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

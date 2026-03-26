@@ -1,6 +1,15 @@
 import Election from '../models/Election.js';
 import User from '../models/User.js';
 
+// Admin: Get all elections and live results
+export const getAllElections = async (req, res) => {
+  try {
+    const elections = await Election.find().sort({ createdAt: -1 });
+    res.status(200).json(elections);
+  } catch (error) {
+    res.status(500).json({ message: "Server error fetching all elections" });
+  }
+};
 // 1. Admin: Publish a New Election
 export const createElection = async (req, res) => {
   try {

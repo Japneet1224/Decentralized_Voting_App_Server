@@ -1,18 +1,29 @@
 import express from 'express';
-import { createElection, getElectionsForUser, castVote } from '../controllers/election.controller.js';
+import { 
+  createElection, 
+  getElectionsForUser, 
+  castVote, 
+  getAllElections 
+} from '../controllers/election.controller.js';
 
+// 1. Initialize the router FIRST
 const router = express.Router();
 
-// Route: POST /api/elections
-// Purpose: Admin publishes a new election
+// --- ADMIN ROUTES ---
+
+// Create a new election
 router.post('/', createElection);
 
-// Route: GET /api/elections/:walletAddress
-// Purpose: Fetches only the elections this specific user is allowed to see AND hasn't voted in yet
+// Get all elections and live vote tallies
+router.get('/', getAllElections);
+
+
+// --- CITIZEN ROUTES ---
+
+// Get active elections for a specific voter's state
 router.get('/:walletAddress', getElectionsForUser);
 
-// Route: POST /api/elections/:electionId/vote
-// Purpose: Secures the vote, updates the state tally, and marks the user as having voted
-router.post('/:electionId/vote', castVote);
+// Cast a secure vote
+router.post('/:id/vote', castVote);
 
 export default router;
