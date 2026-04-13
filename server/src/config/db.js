@@ -2,11 +2,20 @@ import mongoose from 'mongoose';
 
 const connectDB = async () => {
   try {
-    // We will use a local MongoDB connection for your testing so you don't need cloud credentials yet
-    const conn = await mongoose.connect(process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/aion_polling_db');
-    console.log(`MongoDB Connected: ${conn.connection.host}`);
+    // We use the EXACT key name from your Render Environment Variables
+    const dbUri = process.env.MONGODB_URI;
+
+    if (!dbUri) {
+      console.error("❌ AION Error: MONGODB_URI is not defined in environment variables.");
+      process.exit(1);
+    }
+
+    const conn = await mongoose.connect(dbUri);
+
+    console.log(`✅ AION Database Connected: ${conn.connection.host}`);
   } catch (error) {
-    console.error(`Error: ${error.message}`);
+    console.error(`❌ MongoDB Connection Error: ${error.message}`);
+    // Exit process with failure so Render knows the deploy failed
     process.exit(1);
   }
 };
